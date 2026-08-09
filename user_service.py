@@ -1,9 +1,13 @@
+import re
+
 class UserService:
 
     def __init__(self):
         self.users = []
 
-    def add_user(self, username, email):
+    def add_user(self, username, email: str):
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            raise ValueError("Invalid email address")
         user = {
             "username": username,
             "email": email
