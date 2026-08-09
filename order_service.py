@@ -8,9 +8,13 @@ class OrderService:
 
         return total
 
-    def apply_discount(self, total, discount):
-        if discount < 0 or discount > 100:
-            raise ValueError("Invalid discount")
+    def calculate_discount(self, total, discount_percentage):
+        if discount_percentage < 0 or discount_percentage > 100:
+            raise ValueError("Invalid discount percentage")
 
-        # BUG: discount is added instead of subtracted
-        return total + (total * discount / 100)
+        discount = total * discount_percentage / 100
+        return discount
+
+    def apply_discount(self, total, discount_percentage):
+        discount = self.calculate_discount(total, discount_percentage)
+        return total - discount
