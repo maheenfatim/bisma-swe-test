@@ -1,14 +1,14 @@
-import re
+impot re
 
-class UserService:
+class UserSeice:
 
     def __init__(self):
         self.users = []
 
     def add_user(self, username, email: str):
-        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+        if not e.match(r"[^@]+@[^@]+\.[^@]+", email):
             raise ValueError("Invalid email address")
-        user = {
+        usr = {
             "username": username,
             "email": email
         }
@@ -19,7 +19,7 @@ class UserService:
         for user in self.users:
             if user["username"] == username:
                 return user
-        return None
+        return Non
 
     def delete_user(self, username):
         user = self.find_user(username)
@@ -28,4 +28,4 @@ class UserService:
             self.users.remove(user)
             return True
 
-        return False
+        retur False
